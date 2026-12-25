@@ -13,6 +13,7 @@
 | **adversarial-review** | 对抗性代码审查——Red Team 攻击 + Blue Team 辩护 + 主 Agent 裁决 + 自动修复 + QA 验证，6 阶段闭环 |
 | **LBJ-行业分析** | 端到端行业研究——输入行业名，出 10 章交互式 HTML 报告；口径分歧矩阵 + 回源核验 + 28 项结构门禁，所有数字可回溯 |
 | **LBJ-监督与被监督** | 跨窗口/跨模型 AI 监督协议——执行侧产标准化「监督交接卡」（断言表+证据+自报弱点），监督侧对抗审计逐条验证，PASS/FAIL/SUSPECT 结构化报告 |
+| **lbj-narrative-director** | 电影级叙事导演提示词资产——Step1~4 场景/弧线/调度/关键帧分析，生成中英九宫格分镜、Seedance 2.5 / Hailuo H3 视频提示词与单格补生成 Prompt；只出文字，不生成图/视频 |
 
 > ⚠️ 每次新增 Skill 时，同步更新此总览表。
 
@@ -407,6 +408,37 @@ CP0 方案反审（拍板前）｜ CP1 diff 审查（超范围/夹带/虚报）�
 
 ---
 
+## 🎬 lbj-narrative-director — 电影级剧情叙事提示词资产
+
+把参考图或文字创意，变成可直接投喂的分镜与视频生成提示词。**只输出文字提示词，不调用图片/视频模型。** 详细安装、使用和文件索引见 [lbj-narrative-director/README.md](lbj-narrative-director/README.md)。
+
+### 四类交付物
+
+| 交付物 | 说明 |
+|---|---|
+| 分镜总描述 | 逐格展开，写足景别、机位、构图、画面瞬间、前后景、焦段与光影 |
+| 九宫格生图 Prompt | 中英双语，恒 3×3；不足 9 格时用占位灰格补齐 |
+| 视频生成 Prompt | 按 Seedance 2.5（每条 ≤30 秒）或 Hailuo H3（每条 ≤15 秒）路由，中英双语并附输入槽位清单 |
+| 单格补生成 Prompt | 中英双语，身份、环境锚点与画面描述同九宫格逐字同源 |
+
+### 核心约束
+
+- Step1 场景拆解 → Step2 全片唯一情感弧线 → Step3 调度/摄影/声音计划 → Step4 关键帧设计，分析完成后再写 Prompt。
+- 每段帧数按剧情在 1~9 格内自适应，不默认凑满九格；分镜格只写静态画面，运镜只进入视频 Prompt。
+- 身份锚点跨帧跨段锁死；全片只有一条情感弧线，分段边界对齐节拍。
+- 先定义输入槽位再按表投喂，不虚写上段尾帧、音轨或定妆图。
+- 支持 Seedance 2.5、Hailuo H3、双出对比，以及「模板A」双版本双栏分节结构。
+
+### 使用示例
+
+```
+/lbj-narrative-director 我想做一支 30 秒的雨夜悬疑预告片：主角在城市天台上发现一封没有署名的信。目标模型 Seedance 2.5，请输出完整分镜和提示词。
+```
+
+**文件索引**：[`SKILL.md`](lbj-narrative-director/SKILL.md)（主技能）+ `references/`（九宫格生图、单格补生成、Seedance 2.5、Hailuo H3、模板 A、台词音效、导演决策、交付检查、版本记录）。公开分享包同时发布于 [Release](https://github.com/youyituomaoxian/laobanjiu-skills/releases/tag/lbj-narrative-director-v2026.12.25)。
+
+---
+
 ## 仓库结构规范
 
 ```
@@ -455,6 +487,11 @@ laobanjiu-skills/
 │   └── scripts/        → validate-report.mjs（28 项结构门禁）
 ├── LBJ-监督与被监督/    ← 跨窗口/跨模型 AI 监督协议
 │   └── SKILL.md        → 双模式协议（emit 交接卡 / audit 对抗审计），单文件零依赖
+├── lbj-narrative-director/ ← 电影级分镜与视频提示词资产
+│   ├── SKILL.md        → Agent Skill 定义
+│   ├── README.md       → 安装、使用与文件索引
+│   ├── .gitignore      → 忽略本地回滚与备份
+│   └── references/     → 11 份模板、规则与检查清单
 └── （更多 Skill 可扩展）
 ```
 

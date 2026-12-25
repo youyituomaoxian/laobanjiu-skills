@@ -1,0 +1,7 @@
+# Local rollback snapshots and editor / OS residue
+.rollback/
+*.bak*
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db
