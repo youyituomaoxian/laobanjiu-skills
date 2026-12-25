@@ -21,7 +21,7 @@
 
 ### 方式一：下载 Release 压缩包（推荐）
 
-从 [Releases](https://github.com/youyituomaoxian/laobanjiu-skills/releases/tag/lbj-narrative-director-v2026.12.25) 下载 `lbj-narrative-director-v2026.12.25.zip`，解压到你的技能目录：
+从 [Releases](https://github.com/youyituomaoxian/laobanjiu-skills/releases/latest) 下载最新压缩包（当前为 `lbj-narrative-director-v2026.12.25-r2.zip`），解压到你的技能目录：
 
 - **DeepSeek Harness（DSH）**：`~/.dsh/skills/`（Windows 即 `%USERPROFILE%\.dsh\skills\`）
 - **WorkBuddy**：`~/.workbuddy/skills/`
@@ -105,4 +105,4 @@ git clone --depth 1 https://github.com/youyituomaoxian/laobanjiu-skills.git laob
 
 ## 版本
 
-公开分享版本：**v2026.12.25**；规则内容整理至 **2026-12-21**。详细规则演进见 [`references/changelog.md`](references/changelog.md)。
+公开分享版本：**v2026.12.25-r2**；规则内容整理至 **2026-12-25**。详细规则演进见 [`references/changelog.md`](references/changelog.md)。

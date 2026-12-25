@@ -428,6 +428,7 @@ CP0 方案反审（拍板前）｜ CP1 diff 审查（超范围/夹带/虚报）�
 - 身份锚点跨帧跨段锁死；全片只有一条情感弧线，分段边界对齐节拍。
 - 先定义输入槽位再按表投喂，不虚写上段尾帧、音轨或定妆图。
 - 支持 Seedance 2.5、Hailuo H3、双出对比，以及「模板A」双版本双栏分节结构。
+- H3 / ComfyUI 投喂总时长取整数秒 C（2026-12-25 更新）；多出的时间前置到最后一个有台词镜头的最后一句之前，内部帧长与切点仍可小数。
 
 ### 使用示例
 
@@ -435,7 +436,7 @@ CP0 方案反审（拍板前）｜ CP1 diff 审查（超范围/夹带/虚报）�
 /lbj-narrative-director 我想做一支 30 秒的雨夜悬疑预告片：主角在城市天台上发现一封没有署名的信。目标模型 Seedance 2.5，请输出完整分镜和提示词。
 ```
 
-**文件索引**：[`SKILL.md`](lbj-narrative-director/SKILL.md)（主技能）+ `references/`（九宫格生图、单格补生成、Seedance 2.5、Hailuo H3、模板 A、台词音效、导演决策、交付检查、版本记录）。公开分享包同时发布于 [Release](https://github.com/youyituomaoxian/laobanjiu-skills/releases/tag/lbj-narrative-director-v2026.12.25)。
+**文件索引**：[`SKILL.md`](lbj-narrative-director/SKILL.md)（主技能）+ `references/`（九宫格生图、单格补生成、Seedance 2.5、Hailuo H3、模板 A、台词音效、导演决策、交付检查、版本记录）。公开分享包同时发布于 [Release](https://github.com/youyituomaoxian/laobanjiu-skills/releases/latest)。
 
 ---
 

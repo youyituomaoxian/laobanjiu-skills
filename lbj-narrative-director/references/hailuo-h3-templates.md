@@ -1,10 +1,12 @@
-﻿# Hailuo H3 · 中英模板 / 投喂清单 / 防崩 / 本地降级（第 2 部分，共 2 部分）
+# Hailuo H3 · 中英模板 / 投喂清单 / 防崩 / 本地降级（第 2 部分，共 2 部分）
 
 > 六节规则、资产映射与占位符见 `hailuo-h3-video-prompt.md`。英文版为权威投喂版、中文版供对照。写口播声音描述前，先按 `hailuo-h3-video-prompt.md`「H3 表演词强度规则」（正式推荐，H3 专用，2026-12-16）由 Step2/Step3 定情绪功能与强度；情绪服务剧情，不得一律写成高唤醒/开心。
 
 > 槽位说明（2026-12-18）：下文 `<Subject 1>` 的 `<Picture X>` 是角色定妆图的契约槽号。分镜占 `<Picture 1>~<Picture n>` 时，交付物指定定妆图放 `<Picture n+1>`（ComfyUI `ref_image_n`），用户按清单投喂；它只在 `<Subject 1>` 内引用，不是 Shot 锚点。没另传定妆图就不要写这个 Picture 引用。
 
 > 本镜落点（2026-12-18，待实测）：每个 `[Shot N]` 的 `detailed_description` 必须在本镜画面/运镜/镜头事件之后、台词与转场之前写 `本镜落点：…`（英文 `Shot landing: …`）。写该镜最后停在哪个可观察姿态/道具/画面状态；不是连续过程，也不是“镜头结束”的空话。无动作镜头写“保持……”。
+
+> 时长收口（2026-12-25，B 实测通过）：`summary` 的 `时长【Y 秒】` / `duration 【Y seconds】` 必须写整数投喂时长（5–15 秒）；内部帧长与 `[Shot N]` 切点可保留小数/毫秒。多出的 `C − T_min` 放到最后一个有台词镜头的最后一句之前（前置停顿/反应），最后一句仍结束在视频结尾；不要放到最后一句之后，不要为腾出尾拍删掉原有 `<cutoff>`。
 
 ## 中文模板（复制此结构填充；正文中文，保留官方字段名与语法标记）
 
@@ -20,7 +22,7 @@ subject_definitions:
 <Audio 1> is the voice-timbre and delivery reference for <Subject 1> (S1)，即参考音色音频：参考其音色与表演质感（delivery），不复制原信号；本镜的具体情绪、强度与节奏按该镜声音描述执行。
 
 summary:
-[reference generation + audio reference] 本段【主题】，弧线位置【第 X 节拍 / 全片进度 Y%】，时长【Y 秒】。<Subject 1> 在各镜依次【动作概述】，<Audio 1> 作为 (S1) 音色基准；【跨段时：上段尾帧作为首镜衔接基准】。
+[reference generation + audio reference] 本段【主题】，弧线位置【第 X 节拍 / 全片进度 Y%】，时长【Y 秒（整数收口）】。<Subject 1> 在各镜依次【动作概述】，<Audio 1> 作为 (S1) 音色基准；【跨段时：上段尾帧作为首镜衔接基准】。
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1], [Shot 3]...): fully_preserved - 身份特征【逐字列出】全程保留，无突变。
@@ -59,7 +61,7 @@ subject_definitions:
 <Audio 1> is the voice-timbre and delivery reference for <Subject 1> (S1): its vocal color and performance texture are referenced, the original signal is not copied; this shot's specific emotion, intensity and rhythm follow its spoken delivery description.
 
 summary:
-[reference generation + audio reference] 【theme】, arc position 【beat X / Y% of the film】, duration 【Y seconds】. <Subject 1> 【action summary per shot】, with <Audio 1> as the voice-timbre reference for (S1). 【cross-segment: the previous segment's last frame anchors the opening shot.】
+[reference generation + audio reference] 【theme】, arc position 【beat X / Y% of the film】, duration 【Y seconds, integer feed duration】. <Subject 1> 【action summary per shot】, with <Audio 1> as the voice-timbre reference for (S1). 【cross-segment: the previous segment's last frame anchors the opening shot.】
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1], [Shot 3]...): fully_preserved - 【identity traits】are retained with no mutation.
