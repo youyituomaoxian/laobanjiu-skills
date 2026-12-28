@@ -14,6 +14,7 @@
 | **LBJ-行业分析** | 端到端行业研究——输入行业名，出 10 章交互式 HTML 报告；口径分歧矩阵 + 回源核验 + 28 项结构门禁，所有数字可回溯 |
 | **LBJ-监督与被监督** | 跨窗口/跨模型 AI 监督协议——执行侧产标准化「监督交接卡」（断言表+证据+自报弱点），监督侧对抗审计逐条验证，PASS/FAIL/SUSPECT 结构化报告 |
 | **lbj-narrative-director** | 电影级叙事导演提示词资产——Step1~4 场景/弧线/调度/关键帧分析，生成中英九宫格分镜、Seedance 2.5 / Hailuo H3 视频提示词与单格补生成 Prompt；只出文字，不生成图/视频 |
+| **lbj-ensemble-action-director** | 群像动作导演 v0.1（试验版）——依赖 lbj-narrative-director 的增量入口：多角色 roster、参考预算（H3 ≤9 图 / ≤12 文件）、空间连续性、动作因果与多角色验收 |
 | **LBJ-角色设计** | IP 角色设计 → 角色设定分析 → 多视图生图提示词：A 单张设定集 / B 锚点主图 + 分视角单视图，四种风格，适配 GPT Image 2.5 / Seedream |
 
 > ⚠️ 每次新增 Skill 时，同步更新此总览表。
@@ -439,6 +440,24 @@ CP0 方案反审（拍板前）｜ CP1 diff 审查（超范围/夹带/虚报）�
 ```
 
 **文件索引**：[`SKILL.md`](lbj-narrative-director/SKILL.md)（主技能）+ `references/`（九宫格生图、单格补生成、Seedance 2.5、Hailuo H3、模板 A、台词音效、导演决策、交付检查、版本记录）。公开分享包同时发布于 [Release](https://github.com/youyituomaoxian/laobanjiu-skills/releases/latest)。
+
+---
+
+## 👥 lbj-ensemble-action-director — 群像与动作导演（v0.1 试验版）
+
+独立入口的增量 skill，**不修改 lbj-narrative-director，也不是自包含副本**；开始前必须先加载 `lbj-narrative-director`，共用其 Step1~4、H3/Seedance 模板、时间与 Prompt 卫生规则。
+
+为多角色同框、群像对话、打斗、追逐、围堵补充：
+
+- 角色 roster：`<Subject>` / `(Sx)` / `<Audio N>` / `<Picture N>` 逐角色映射；
+- 参考预算：官方 H3 图片 ≤9、总参考文件 ≤12、视频 ≤3、音频 ≤3，附 Cast Sheet 与按容器选角策略；
+- 空间连续性：轴线、站位、持物、伤势、环境破坏；
+- 动作编排：发起→接触/格挡/落空→反应→位移→下一拍，一镜一主要职责；
+- 多角色专项验收与开放风险标记。
+
+**状态**：v0.1 试验版；H3 多角色/多音色稳定性仍需实测，不承诺已有稳定成片。
+
+**入口**：[`lbj-ensemble-action-director/SKILL.md`](lbj-ensemble-action-director/SKILL.md)
 
 ---
 
