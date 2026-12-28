@@ -16,12 +16,13 @@
 - **单格补生成 Prompt**：九宫格中某一格不理想时，用与整张九宫格逐字同源的身份锚点、环境锚点和画面描述单独重生成。
 - **模板 A**：需要中英双版本、双栏分节 HTML 文档时，点名「模板A」即可套用。
 - **可执行的交付纪律**：帧数由剧情推导，不硬凑九格；运镜只进入视频提示词；台词逐字锁定；输入槽位先定义再按表投喂。
+- **情绪表现四则**：先写潜台词，不先堆形容词；每句写起—转—收的可听表演节拍；镜头有立场；节奏、光、声有起伏。时长由剧情/情绪表演预算决定，TTS 与音节密度只作参考。
 
 ## 安装
 
 ### 方式一：下载 Release 压缩包（推荐）
 
-从 [Releases](https://github.com/youyituomaoxian/laobanjiu-skills/releases/latest) 下载最新压缩包（当前为 `lbj-narrative-director-v2026.12.25-r2.zip`），解压到你的技能目录：
+从 [Releases](https://github.com/youyituomaoxian/laobanjiu-skills/releases/latest) 下载最新压缩包（具体版本以 Release 页为准；仓库 `main` 的规则可能领先于发布包），解压到你的技能目录：
 
 - **DeepSeek Harness（DSH）**：`~/.dsh/skills/`（Windows 即 `%USERPROFILE%\.dsh\skills\`）
 - **WorkBuddy**：`~/.workbuddy/skills/`
@@ -105,4 +106,4 @@ git clone --depth 1 https://github.com/youyituomaoxian/laobanjiu-skills.git laob
 
 ## 版本
 
-公开分享版本：**v2026.12.25-r2**；规则内容整理至 **2026-12-25**。详细规则演进见 [`references/changelog.md`](references/changelog.md)。
+公开分享版本以 [Releases](https://github.com/youyituomaoxian/laobanjiu-skills/releases/latest) 页为准；仓库 `main` 的规则内容整理至 **2026-12-28**。详细规则演进见 [`references/changelog.md`](references/changelog.md)。

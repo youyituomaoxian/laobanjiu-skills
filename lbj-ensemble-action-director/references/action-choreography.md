@@ -1,6 +1,6 @@
 # 动作、打斗与空间连续性
 
-这是 `lbj-ensemble-action-director` v0.1 的动作场景补充。分镜结构、时长、H3/Seedance 语法和 Prompt 卫生仍按 `lbj-narrative-director`。
+这是 `lbj-ensemble-action-director` v0.1 的动作场景补充。分镜结构、时长、H3/Seedance 语法和 Prompt 卫生仍按本 skill 的 `SKILL.md` 与基础 references。
 
 ## 1. 设计顺序
 
@@ -73,5 +73,5 @@
 
 - v0.1 仅把多人打斗当作试验能力；H3 的多人身份/声线稳定性本身有开放 issue。
 - 极其复杂的连续拆招、多人同时混战、马上/飞行/大型特效动作，不在 v0.1 的稳定承诺内。
-- 不要直接复用 `fight-prompt-director` 的整秒时间块；H3 的时间、合法帧和 `At` 切点必须服从主 skill。
-- 若动作需要超过 9 个必要瞬间，按主 skill 拆容器；不要压缩成每镜一个模糊动词。
+- 不要直接复用 `fight-prompt-director` 的整秒时间块；H3 的时间、合法帧和 `At` 切点必须服从本 skill。
+- 若动作需要超过 9 个必要瞬间，按本 skill 拆容器；不要压缩成每镜一个模糊动词。
