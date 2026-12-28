@@ -6,7 +6,9 @@
 
 > 本镜落点（2026-12-18，待实测）：每个 `[Shot N]` 的 `detailed_description` 必须在本镜画面/运镜/镜头事件之后、台词与转场之前写 `本镜落点：…`（英文 `Shot landing: …`）。写该镜最后停在哪个可观察姿态/道具/画面状态；不是连续过程，也不是“镜头结束”的空话。无动作镜头写“保持……”。
 
-> 时长收口（2026-12-25，B 实测通过）：`summary` 的 `时长【Y 秒】` / `duration 【Y seconds】` 必须写整数投喂时长（5–15 秒）；内部帧长与 `[Shot N]` 切点可保留小数/毫秒。多出的 `C − T_min` 放到最后一个有台词镜头的最后一句之前（前置停顿/反应），最后一句仍结束在视频结尾；不要放到最后一句之后，不要为腾出尾拍删掉原有 `<cutoff>`。
+> 时长收口（2026-12-28；合法帧 17n+5 @24fps；硬时间边界待按合法帧复测）：H3/ComfyUI 实际提交的是 length 帧数，不是整数秒。`T_min`→`R=ceil(T_min×24)`→`F=不小于 R 的最小 17n+5`→`C=F/24`（C≤15）。`summary` 的 `时长【Y 秒】` / `duration 【Y seconds】` 写实际秒数 C（可小数，建议 3 位小数：260 帧=10.833 秒、311=12.958 秒、328=13.667 秒）；ComfyUI duration 输入也写 C（或直接填 length=F），若工作流把秒数换算成帧，输入 C 后须核对它的 length 恰为 F。内部帧长与 `[Shot N]` 切点可保留小数/毫秒。`C−T_min` 首选硬时间边界：通过 `[Shot N] At` 后移最后有台词镜头的切点，让前一镜吸收并在落点写明这段时间做什么；本版本不启用“插入前置短镜”（如要启用须先补齐 KF/n/9 宫格/Picture 槽位映射）。只有做不到硬边界时，才在同一镜内写“最后一句前停半拍再开口”（B）；B 是软备选。2026-12-25 的硬边界验收基于错误整数秒前提，现需按合法帧复测；最后一句仍结束在视频结尾，不要放到最后一句之后，不要为腾出尾拍删掉原有 `<cutoff>`，最终以成片实际连接的音轨做 ASR 复核。
+
+> Prompt 卫生（2026-12-28）：`summary` 用正常叙事摘要写主体、镜头流程、参考资产角色；不写“Dialogue is the primary audio / deliver every line… / not shortened / not repeated”等制作指令或口号。`detailed_description` 只写可见/可听与表演，不写余量吸收、切点后移、硬时间边界等制作说明。完整独立台词在 `</d>` 前用句末标点（。？！ / . ? !），不能以 `；` 收尾；`<cutoff>`/`<scenetrans>` 例外。
 
 ## 中文模板（复制此结构填充；正文中文，保留官方字段名与语法标记）
 
@@ -22,7 +24,7 @@ subject_definitions:
 <Audio 1> is the voice-timbre and delivery reference for <Subject 1> (S1)，即参考音色音频：参考其音色与表演质感（delivery），不复制原信号；本镜的具体情绪、强度与节奏按该镜声音描述执行。
 
 summary:
-[reference generation + audio reference] 本段【主题】，弧线位置【第 X 节拍 / 全片进度 Y%】，时长【Y 秒（整数收口）】。<Subject 1> 在各镜依次【动作概述】，<Audio 1> 作为 (S1) 音色基准；【跨段时：上段尾帧作为首镜衔接基准】。
+[reference generation + audio reference] 本段【主题】，弧线位置【第 X 节拍 / 全片进度 Y%】，时长【Y 秒（实际秒数 C=F/24，可小数）】。<Subject 1> 在各镜依次【动作概述】，<Audio 1> 作为 (S1) 音色基准；【跨段时：上段尾帧作为首镜衔接基准】。
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1], [Shot 3]...): fully_preserved - 身份特征【逐字列出】全程保留，无突变。
@@ -61,7 +63,7 @@ subject_definitions:
 <Audio 1> is the voice-timbre and delivery reference for <Subject 1> (S1): its vocal color and performance texture are referenced, the original signal is not copied; this shot's specific emotion, intensity and rhythm follow its spoken delivery description.
 
 summary:
-[reference generation + audio reference] 【theme】, arc position 【beat X / Y% of the film】, duration 【Y seconds, integer feed duration】. <Subject 1> 【action summary per shot】, with <Audio 1> as the voice-timbre reference for (S1). 【cross-segment: the previous segment's last frame anchors the opening shot.】
+[reference generation + audio reference] 【theme】, arc position 【beat X / Y% of the film】, duration 【Y seconds = actual C = F/24; may be fractional】. <Subject 1> 【action summary per shot】, with <Audio 1> as the voice-timbre reference for (S1). 【cross-segment: the previous segment's last frame anchors the opening shot.】
 
 retention_analysis:
 <Subject 1> (appears in [Shot 1], [Shot 3]...): fully_preserved - 【identity traits】are retained with no mutation.
